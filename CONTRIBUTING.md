@@ -1,21 +1,21 @@
 # Contributing to Helium
 
-This repository contains Helium's Chromium patches and source files for every
-platform, resources, and development tooling. Packaging and build environments
-live in the platform repositories:
+This repository contains Helium's shared Chromium patches and source files,
+resources, development tooling, and Linux build/packaging files under
+`platforms/linux/`. macOS and Windows packaging and build environments remain
+in their platform repositories:
 
 - [Helium for macOS](https://github.com/imputnet/helium-macos)
-- [Helium for Linux](https://github.com/imputnet/helium-linux)
 - [Helium for Windows](https://github.com/imputnet/helium-windows)
 
-The same contribution guidelines apply to all platform repos.
+The same contribution guidelines apply to those platform repositories.
 
 ## Before you start
 
 ### General
 
-- For platform-specific issues or features, open the issue or PR in the
-  related platform repository instead of this one.
+- For Linux-specific issues or features, work in `platforms/linux/`. For
+  macOS or Windows packaging issues, use the related platform repository.
 - Do not use AI to generate issue or PR descriptions. You will get banned
   for spam without review. We want contributions from people, not bots.
 
@@ -37,11 +37,9 @@ The same contribution guidelines apply to all platform repos.
   output. We will permanently ban you if you spam our repos with AI slop.
 
 ## Development
-macOS is our primary development platform, so it's the recommended
-development environment for community contributions.
-
-Linux packaging includes a similar development script, so the same guide
-can be applied there too.
+Linux build and development instructions are in
+[`platforms/linux/README.md`](platforms/linux/README.md). macOS is also a
+recommended development environment for community contributions.
 
 [> See development docs in macOS repo][macos-guide]
 
@@ -62,8 +60,8 @@ instead, at the same path they have in the Chromium source tree.
   `patches/helium/<platform>/` and gate them with `is_mac`, `is_linux` or
   `is_win` in GN, and `BUILDFLAG(IS_MAC)` and the like in code, unless the
   file is only built on that platform.
-- The platform repositories only keep patches for sources that just that
-  platform downloads, such as Sparkle and WinSparkle.
+- Linux build and packaging files live in `platforms/linux/`. Keep OS-specific
+  Chromium changes in the corresponding `patches/helium/<platform>/` directory.
 - Files added by ungoogled-chromium patches stay in their patches.
 - Code vendored from brave-core lives in `chromium/brave/`, with Helium's
   changes applied. Update it with `devutils/import_brave.py`, which merges
@@ -71,17 +69,15 @@ instead, at the same path they have in the Chromium source tree.
 - Follow the existing vendor grouping under `patches/` unless maintainers
   ask for something different.
 
-When working in a platform repository, the usual workflow is:
+For Linux development, load the helper from the repository root:
 
-1. Load the development environment.
-1. Merge the patch series and push all patches. Linux has no series of its
-   own, so there is nothing to merge or unmerge there.
-1. Use `quilt` in `build/src` to create or edit a patch.
-1. Create new files with `he add <path>`, or run it on a file you already
-   created in `build/src`. Run `he mount` after removing or renaming files
-   in `chromium/`.
-1. Refresh patches after your changes.
-1. Unmerge the series, verify, commit.
+```bash
+source platforms/linux/scripts/dev.sh
+```
+
+Then use `he` to list the available build and patch commands. The Linux
+development guide covers the full workflow. macOS and Windows platform work
+continues to use the tooling in their respective repositories.
 
 ## Code style
 

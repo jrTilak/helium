@@ -32,8 +32,8 @@ and published on GitHub.
 
 ### Platform packaging and tooling
 - [Helium for macOS](https://github.com/imputnet/helium-macos)
-- [Helium for Linux](https://github.com/imputnet/helium-linux)
 - [Helium for Windows](https://github.com/imputnet/helium-windows)
+- Linux build and packaging tools are in [`platforms/linux`](platforms/linux/README.md).
 
 ### Web services
 [Helium services](https://github.com/imputnet/helium-services) are Helium's
@@ -70,10 +70,9 @@ full change history.
 macOS and Linux are our primary development platforms, so they're the
 recommended development environment for community contributions.
 
-[> See development docs in macOS repo](https://github.com/imputnet/helium-macos/blob/main/docs/building.md#development-build-and-environment)
+[> See Linux build and development docs](platforms/linux/README.md)
 
-Linux packaging includes a similar development script, so the same guide
-can be applied there too.
+[> See macOS development docs](https://github.com/imputnet/helium-macos/blob/main/docs/building.md#development-build-and-environment)
 
 ## Contributing
 Before contributing to Helium, please read the guidelines in
